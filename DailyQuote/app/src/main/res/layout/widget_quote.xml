@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="18dp"
+    android:background="@drawable/widget_background">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="每日佳句  ·  TODAY" android:textColor="#8B7765"
+        android:textSize="11sp" android:letterSpacing="0.12"/>
+    <TextView android:id="@+id/quote_text" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical"
+        android:text="把喜欢的句子，留给每一个清晨。" android:textColor="#302A25"
+        android:textSize="18sp" android:lineSpacingExtra="5dp" android:maxLines="4"/>
+    <TextView android:id="@+id/quote_author" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="end"
+        android:text="— 每日摘录" android:textColor="#8B7765" android:textSize="11sp"/>
+</LinearLayout>

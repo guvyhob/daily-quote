@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">每日佳句</string>
+    <string name="widget_description">每天在桌面展示一条收藏的佳句</string>
+</resources>
