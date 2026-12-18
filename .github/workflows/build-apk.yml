@@ -23,11 +23,26 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Locate project and build APK
+        shell: bash
+        run: |
+          SETTINGS_FILE=$(find . -name settings.gradle -not -path '*/.gradle/*' -print -quit)
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: settings.gradle not found"
+            find . -maxdepth 4 -type f
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+          echo "Project directory: $PROJECT_DIR"
+
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DailyQuote-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app/build/outputs/apk/debug/app-debug.apk'
+          if-no-files-found: error
